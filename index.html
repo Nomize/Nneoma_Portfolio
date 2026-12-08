@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nneoma Uche Portfolio</title>
-<meta name="claude:search" content="A dark, glowing portfolio page for five data science and neuroscience projects, opened by a large neural-network diagram that wires tools to concepts to projects with flowing signals. Hovering or tapping a neuron lights up its path. Below, each project has its question, method, key numbers, a small chart and notebook figures. Also known as a data science portfolio, project showcase or personal site.">
+<meta name="claude:search" content="A dark, glowing portfolio page for data science, neuroscience and web projects, opened by a large neural-network diagram that wires tools to concepts to projects with flowing signals. Hovering or tapping a neuron lights up its path. Below, each project has its question, method, key numbers, a small chart and notebook figures. Also known as a data science portfolio, project showcase or personal site.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -15,7 +15,8 @@
    TYPE Sora display + Inter text
    LAYOUT name and links on one row, short line, network full width under it; projects as alternating tinted bands; phone: two layers only */
 :root{color-scheme:dark;--bg:#0b0a1c;--card:#15142f;--ink:#efeeff;--mute:#a9a6cc;--line:#2a2852;--sig:#ff6b6b;
---mri:#a77bff;--covid:#ff5d78;--rat:#ffa94d;--pv:#ffd43b;--dyn:#4dabf7}
+--mri:#a77bff;--covid:#ff5d78;--rat:#ffa94d;--pv:#ffd43b;--dyn:#4dabf7;
+--cql:#4fe0d6;--mm:#7ee0a8;--terra:#b5e05a;--cord:#ff7eb6;--clinic:#9fa8ff;--health:#ff9f80;--rai:#e7a8ff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:12px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -115,6 +116,20 @@ img{max-width:100%;height:auto;display:block}
 @media(max-width:760px){.proj .wrap{grid-template-columns:minmax(0,1fr)}.row,.scale{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 5em}}
 @media(max-width:460px){.pics{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.more{background:radial-gradient(ellipse 60% 50% at 50% 0%,#1f1650,transparent 70%),var(--bg);border-top:1px solid var(--line)}
+.more h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+.lead{color:var(--mute);max-width:64ch;margin:10px 0 24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.card{position:relative;background:var(--card);border:1px solid color-mix(in srgb,var(--c) 35%,var(--bg));border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card .dot{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 16px var(--c)}
+.card .kind{font-size:13px;font-weight:600;color:var(--c)}
+.card h3{font-size:22px}
+.card p{margin:0;font-size:15px;color:#d6d4f0}
+.card .stack{font-size:13px;color:var(--mute)}
+.card .go{margin-top:auto;padding-top:8px}
+.card .go a{min-height:40px;font-size:14px}
+</style>
 <main id="projects"></main>
 
 <style>
@@ -163,13 +178,24 @@ const P=[
   tools:['Python','NumPy','SciPy','Matplotlib'],
   pics:[['lotka_volterra','Predator–prey phase plane'],['sird_replicates','Stochastic SIRD replicates']]}
 ];
-const T=['Python','PyTorch','scikit-learn','pandas','NumPy','SciPy','Matplotlib','DeepLabCut','Renewables.ninja'];
+const P2=[
+ {id:'cql',short:'Cognition',name:'Cognition Quest Lab',kind:'Full-stack web app · Power Learn Project capstone',text:'Cognitive training and mental well-being: exercises for focus, memory and reasoning, short lessons, mindfulness tools, user accounts and a premium flow with Paystack in test mode.',stack:'React · TypeScript · Tailwind · Supabase',tools:['React + TypeScript','Supabase'],gh:'cognition-quest-lab',live:'https://cognition-quest-lab.vercel.app/'},
+ {id:'mm',short:'MindMate',name:'MindMate Africa',kind:'Full-stack web app · digital mental health',text:'Mental-health first-aid chatbot for users in Nigeria, Kenya, Uganda and Tanzania: chat interface, curated resources, sign-in and subscription-based premium features.',stack:'React · TypeScript · Supabase',tools:['React + TypeScript','Supabase'],gh:'mindmate-africa-support',live:'https://mindafrica.netlify.app/'},
+ {id:'cord',short:'CORD-19',name:'CORD-19 explorer',kind:'Streamlit dashboard',text:'Interactive app on a 2,000-paper sample of the CORD-19 COVID-19 research dataset: publications over time, top 10 journals and a word cloud of paper titles.',stack:'Python · pandas · Matplotlib · Streamlit',tools:['Python','pandas','Matplotlib','Streamlit'],gh:'Frameworks_Assignment',live:'https://nomize-frameworks-assignment-meta-cst38i.streamlit.app/'},
+ {id:'clinic',short:'Clinic DB',name:'Clinic database',kind:'Database design',text:'MySQL database for a clinic with 19 normalised (3NF) tables: patients, doctors and schedules, appointments, prescriptions, lab tests and results, billing, payments and staff.',stack:'MySQL · SQL',tools:['SQL'],gh:'Clinic_DB'},
+ {id:'health',short:'Health EDA',name:'Health indicators',kind:'Exploratory data analysis',text:'Diabetes and heart-disease risk factors in a Kaggle health-indicators dataset: cleaning, group statistics and charts such as BMI and physical activity by age group.',stack:'Python · pandas · Matplotlib · Seaborn',tools:['Python','pandas','Matplotlib','Seaborn'],gh:'Health-indicator-analysis'},
+ {id:'terra',short:'TerraPulse',name:'TerraPulse',kind:'Hackathon prototype · LandReGen 2025',text:'Land-degradation monitoring concept: interactive risk map, restoration impact simulator and gamified tracker. The analysis results are simulated in this prototype.',stack:'React · TypeScript',tools:['React + TypeScript'],gh:'TerraPulse-platform',live:'https://terrapulsee.netlify.app/'},
+ {id:'rai',short:'AI ethics',name:'Responsible AI Inspector',kind:'AI ethics blog',text:'Detective-style site on AI going wrong and how to fix it: a biased hiring bot and a proctoring AI that penalises neurodivergent students, with fairness, transparency and accountability fixes.',stack:'HTML · CSS · JavaScript',tools:['HTML/CSS/JS'],gh:'Responsible-AI-inspector'}
+];
+P2.forEach(p=>{p.title=p.name;p.small=true});
+const ALL=P.concat(P2);
+const T=['Python','PyTorch','scikit-learn','pandas','NumPy','SciPy','Matplotlib','Seaborn','DeepLabCut','Renewables.ninja','Streamlit','SQL','React + TypeScript','Supabase','HTML/CSS/JS'];
 const C=[
  ['Deep learning (CNNs)',['mri'],['PyTorch']],
  ['Data augmentation',['mri'],['PyTorch']],
  ['Error analysis',['mri'],['PyTorch','scikit-learn','Matplotlib']],
  ['Data leakage',['mri'],['Python','pandas']],
- ['Data-quality audits',['mri','covid'],['pandas','Python']],
+ ['Data-quality audits',['mri','covid','health','cord'],['pandas','Python']],
  ['Computer vision',['mri','rat'],['NumPy','SciPy','PyTorch']],
  ['Pose and behaviour',['rat'],['DeepLabCut','NumPy']],
  ['Time series',['covid','rat','pv'],['pandas','NumPy','Matplotlib','Renewables.ninja']],
@@ -178,9 +204,15 @@ const C=[
  ['Eigenvalues and stability',['dyn'],['NumPy','SciPy']],
  ['Stochastic simulation',['dyn'],['Python','NumPy']],
  ['Energy simulation',['pv'],['Renewables.ninja']],
- ['Scenario analysis',['pv','dyn'],['Renewables.ninja','SciPy']]
+ ['Scenario analysis',['pv','dyn'],['Renewables.ninja','SciPy']],
+ ['Exploratory data analysis',['covid','health','cord'],['pandas','Matplotlib','Seaborn']],
+ ['Interactive dashboards',['cord','terra'],['Streamlit','React + TypeScript']],
+ ['Databases and SQL',['clinic','cql','mm'],['SQL','Supabase']],
+ ['Full-stack web apps',['cql','mm','terra','rai'],['React + TypeScript','Supabase','HTML/CSS/JS']],
+ ['Digital mental health',['cql','mm'],['React + TypeScript','Supabase']],
+ ['Responsible AI',['rai','mri'],['HTML/CSS/JS','Python']]
 ].map((c,i)=>({id:'c'+i,label:c[0],ps:c[1],ts:c[2]}));
-const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const byId=Object.fromEntries(ALL.map(p=>[p.id,p]));
 const col=id=>getComputedStyle(document.documentElement).getPropertyValue('--'+id).trim();
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
@@ -206,19 +238,19 @@ document.getElementById('projects').innerHTML=P.map((p,i)=>`<section class="band
 <div><div class="nums">${p.nums.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div>
 <div class="panel">${chart[p.id]()}</div>
 <div class="pics">${p.pics.map(f=>`<figure><img src="fig/${f[0]}.png" alt="${esc(f[1])}" loading="lazy"><figcaption>${esc(f[1])}</figcaption></figure>`).join('')}</div></div>
-</div></section>`).join('');
+</div></section>`).join('')+`<section class="band more" id="more"><div class="wrap"><h2>More projects: apps, dashboards and databases</h2><p class="lead">Earlier work from my Power Learn Project training and hackathons, where I learned to ship full-stack apps, SQL databases and interactive dashboards.</p><div class="cards">${P2.map(p=>`<article class="card" id="${p.id}" style="--c:var(--${p.id})"><span class="dot"></span><span class="kind">${esc(p.kind)}</span><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><span class="stack">${esc(p.stack)}</span><div class="go"><a href="https://github.com/Nomize/${p.gh}">GitHub</a>${p.live?`<a href="${p.live}">Live demo</a>`:''}</div></article>`).join('')}</div></div></section>`;
 
 /* network */
 const svg=document.getElementById('net'),box=document.getElementById('netbox'),info=document.getElementById('info');
 let sel=null,hov=null;
 function layout(W){
- const narrow=W<760,H=narrow?C.length*44+20:560,L={narrow,W,H,t:{},c:{},p:{}};
+ const narrow=W<760,H=narrow?C.length*44+20:780,L={narrow,W,H,t:{},c:{},p:{}};
  const pw=narrow?Math.min(190,W*.52):Math.min(210,W*.2),pr=narrow?20:26;
- const xc=narrow?pw/2+4:W/2, xp=narrow?W-60:W-150, xt=140;
+ const xc=narrow?pw/2+4:W/2, xp=narrow?W-60:W-190, xt=140;
  L.pw=pw;L.pr=pr;
  usedT.forEach((t,i)=>L.t[t]={x:xt,y:H*(i+.5)/usedT.length});
  C.forEach((c,i)=>L.c[c.id]={x:xc,y:H*(i+.5)/C.length});
- P.forEach((p,i)=>L.p[p.id]={x:xp,y:H*(i+.5)/P.length});
+ ALL.forEach((p,i)=>L.p[p.id]={x:xp,y:H*(i+.5)/ALL.length,r:p.small?(narrow?11:13):pr});
  return L}
 function lit(){const a=hov||sel;if(!a)return null;const s={t:new Set(),c:new Set(),p:new Set(),e1:new Set(),e2:new Set()};
  if(a.k=='p'){s.p.add(a.id);C.filter(c=>c.ps.includes(a.id)).forEach(c=>{s.c.add(c.id);s.e2.add(c.id+a.id)});E1.forEach((e,i)=>{if(s.c.has(e.c)&&e.ps.includes(a.id)){s.t.add(e.t);s.e1.add(i)}})}
@@ -232,7 +264,7 @@ function draw(){const W=box.clientWidth;if(!W)return;const L=layout(W);
  if(!L.narrow)E1.forEach((e,i)=>{const a=L.t[e.t],b=L.c[e.c],h=on&&on.e1.has(i),d=curve(a.x+8,a.y,b.x-L.pw/2,b.y),cc=col(e.ps[0]);
    s+=`<path class="syn" d="${d}" stroke="${h?cc:'#3b3874'}" stroke-width="${h?2.6:1.2}" opacity="${on?(h?1:.25):.9}"/>`;
    if(!on||h)f+=`<path class="flow" d="${d}" stroke="${h?col('sig'):cc}" stroke-width="${h?3.4:2.2}" opacity="${h?1:.55}" style="animation-delay:${-(i*.37)%1.6}s"/>`});
- E2.forEach((e,i)=>{const a=L.c[e.c],b=L.p[e.p],h=on&&on.e2.has(e.c+e.p),d=curve(a.x+L.pw/2,a.y,b.x-L.pr,b.y),cc=col(e.p);
+ E2.forEach((e,i)=>{const a=L.c[e.c],b=L.p[e.p],h=on&&on.e2.has(e.c+e.p),d=curve(a.x+L.pw/2,a.y,b.x-b.r,b.y),cc=col(e.p);
    s+=`<path class="syn" d="${d}" stroke="${cc}" stroke-width="${h?3:1.4}" opacity="${on?(h?1:.12):.45}"/>`;
    if(!on||h)f+=`<path class="flow" d="${d}" stroke="${h?col('sig'):cc}" stroke-width="${h?3.6:2.4}" opacity="${h?1:.7}" style="animation-delay:${-(i*.53)%1.6}s"/>`});
  let n='';
@@ -240,13 +272,13 @@ function draw(){const W=box.clientWidth;if(!W)return;const L=layout(W);
    n+=`<g data-k="t" data-id="${esc(t)}" tabindex="0" role="button" aria-label="${esc(t)}" opacity="${dim?.35:1}"><rect x="${q.x-140}" y="${q.y-16}" width="156" height="32" fill="transparent"/><circle cx="${q.x}" cy="${q.y}" r="${h?9:7}" fill="${h?col('sig'):col('bg')}" stroke="${h?col('sig'):'#8d89c4'}" stroke-width="2"/><text x="${q.x-16}" y="${q.y+5}" text-anchor="end" font-weight="${h?600:500}">${esc(t)}</text></g>`});
  C.forEach(c=>{const q=L.c[c.id],h=on&&on.c.has(c.id),dim=on&&!h,cc=c.ps.length>1?col('ink'):col(c.ps[0]);
    n+=`<g data-k="c" data-id="${c.id}" tabindex="0" role="button" aria-label="${esc(c.label)}" opacity="${dim?.35:1}"><rect x="${q.x-L.pw/2}" y="${q.y-14}" width="${L.pw}" height="28" rx="14" fill="${h?cc:'#15142f'}" stroke="${cc}" stroke-width="1.6"/><text class="ct" x="${q.x}" y="${q.y+5}" text-anchor="middle" font-size="${L.narrow?13:14}" fill="${h?col('bg'):col('ink')}" style="fill:${h?col('bg'):col('ink')}">${esc(c.label)}</text></g>`});
- P.forEach(p=>{const q=L.p[p.id],h=on&&on.p.has(p.id),dim=on&&!h,cc=col(p.id);
-   n+=`<g data-k="p" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(p.title)}" opacity="${dim?.35:1}"><circle class="pulse" cx="${q.x}" cy="${q.y}" r="${L.pr*2}" fill="url(#h-${p.id})"/><circle cx="${q.x}" cy="${q.y}" r="${L.pr}" fill="url(#g-${p.id})" stroke="${cc}" stroke-width="${h?3:1.5}"/>${L.narrow?`<text class="pt" x="${q.x}" y="${q.y+L.pr+22}" text-anchor="middle" font-size="13">${esc(p.name)}</text>`:`<text class="pt" x="${q.x+L.pr+12}" y="${q.y+5}">${esc(p.name)}</text>`}</g>`});
- const defs=`<defs>${P.map(p=>`<radialGradient id="g-${p.id}" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="${col(p.id)}"/><stop offset="1" stop-color="${col(p.id)}" stop-opacity=".55"/></radialGradient><radialGradient id="h-${p.id}"><stop offset=".4" stop-color="${col(p.id)}" stop-opacity=".55"/><stop offset="1" stop-color="${col(p.id)}" stop-opacity="0"/></radialGradient>`).join('')}</defs>`;
+ ALL.forEach(p=>{const q=L.p[p.id],R=q.r,h=on&&on.p.has(p.id),dim=on&&!h,cc=col(p.id);
+   n+=`<g data-k="p" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(p.title)}" opacity="${dim?.35:1}"><circle class="pulse" cx="${q.x}" cy="${q.y}" r="${R*2}" fill="url(#h-${p.id})"/><circle cx="${q.x}" cy="${q.y}" r="${R}" fill="url(#g-${p.id})" stroke="${cc}" stroke-width="${h?3:1.5}"/>${L.narrow?`<text class="pt" x="${q.x}" y="${q.y+R+17}" text-anchor="middle" font-size="12">${esc(p.short||p.name)}</text>`:`<text class="pt" x="${q.x+R+12}" y="${q.y+5}" font-size="${p.small?13:15}" font-weight="${p.small?600:700}">${esc(p.name)}</text>`}</g>`});
+ const defs=`<defs>${ALL.map(p=>`<radialGradient id="g-${p.id}" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="${col(p.id)}"/><stop offset="1" stop-color="${col(p.id)}" stop-opacity=".55"/></radialGradient><radialGradient id="h-${p.id}"><stop offset=".4" stop-color="${col(p.id)}" stop-opacity=".55"/><stop offset="1" stop-color="${col(p.id)}" stop-opacity="0"/></radialGradient>`).join('')}</defs>`;
  svg.setAttribute('viewBox',`0 0 ${W} ${L.H}`);svg.innerHTML=`${defs}<g>${s}</g><g>${f}</g><g>${n}</g>`;showInfo()}
 function showInfo(){const a=hov||sel;
- if(!a){info.innerHTML=`<span><b>Hover or tap any neuron</b> to light up its path: ${usedT.length} tools feed ${C.length} concepts, which power ${P.length} projects.</span>`;return}
- if(a.k=='p'){const p=byId[a.id];info.innerHTML=`<b>${esc(p.title)}</b><span>${C.filter(c=>c.ps.includes(p.id)).length} concepts · ${p.tools.join(', ')}</span><a href="#${p.id}">Read the project ↓</a>`;return}
+ if(!a){info.innerHTML=`<span><b>Hover or tap any neuron</b> to light up its path: ${usedT.length} tools feed ${C.length} concepts, which power ${ALL.length} projects. Large neurons are featured ML and data projects; small ones are apps, dashboards and databases.</span>`;return}
+ if(a.k=='p'){const p=byId[a.id];info.innerHTML=`<b>${esc(p.title)}</b><span>${C.filter(c=>c.ps.includes(p.id)).length} concepts · ${esc(p.tools.join(', '))}</span><a href="#${p.id}">${p.small?'See the card':'Read the project'} ↓</a>`;return}
  if(a.k=='c'){const c=C.find(x=>x.id==a.id);info.innerHTML=`<b>${esc(c.label)}</b><span>used in ${c.ps.map(id=>esc(byId[id].title)).join(' and ')}</span>`;return}
  info.innerHTML=`<b>${esc(a.id)}</b><span>feeds ${E1.filter(e=>e.t==a.id).map(e=>esc(C.find(c=>c.id==e.c).label)).join(', ')}</span>`}
 const pick=e=>{const g=e.target.closest('g[data-k]');return g?{k:g.dataset.k,id:g.dataset.id}:null};
