@@ -3,26 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nneoma Uche Projects</title>
-<meta name="claude:search" content="A project portfolio page for five data science and neuroscience projects: brain MRI classification, COVID-19 country analysis, rat behaviour tracking, solar PV simulation and dynamical systems. A network map links each project to the concepts it uses, and each project has key results, a small chart and notebook figures. Also known as a data science portfolio or project showcase.">
+<title>Nneoma Uche Portfolio</title>
+<meta name="claude:search" content="A bright portfolio page for five data science and neuroscience projects, opened by a large neural-network diagram that wires tools to concepts to projects with flowing signals. Hovering or tapping a neuron lights up its path. Below, each project has its question, method, key numbers, a small chart and notebook figures. Also known as a data science portfolio, project showcase or personal site.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday-professional: a researcher's portfolio, precise and warm
-   IDEA a lab's map of methods: projects wired to the concepts they use, like a network-science figure
-   PICTURE a bipartite network, projects in the middle, concepts on both sides, live highlighting
-   COLOUR white / near-black ground, ink; one hue per project (violet, red, ochre, solar gold, blue)
-   TYPE Schibsted Grotesk display + Inter text
-   LAYOUT name and links across the top, network full width beneath; then one band per project, text left, charts and figures right; stacked under 760px */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1014);--ink:light-dark(#121318,#eceef3);--mute:light-dark(#5b5f6b,#a3a8b5);--line:light-dark(#e3e5ea,#262a33);--panel:light-dark(#f5f6f8,#161920);
---mri:light-dark(#7232c0,#b58cf0);--covid:light-dark(#cc3232,#f07a72);--rat:light-dark(#a9620f,#e3a35c);--pv:light-dark(#986d00,#f2c443);--dyn:light-dark(#1b58cc,#7aa7ff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE personal and bright: a young researcher's portfolio, curious and precise
+   IDEA a neural network diagram: tools (inputs) → concepts (hidden layer) → projects (outputs), signals flowing along synapses
+   PICTURE the full-width network, neurons glowing, animated dashes travelling along weighted connections; hover lights a path
+   COLOUR light only: white ground with a faint dot grid, deep indigo ink, one vivid hue per project, coral accent for signals
+   TYPE Sora display + Inter text
+   LAYOUT name and links on one row, short line, network full width under it; projects as alternating tinted bands; phone: two layers only */
+:root{color-scheme:light;--bg:#ffffff;--ink:#17153b;--mute:#5d5b78;--line:#e6e5f0;--soft:#f6f5fb;--sig:#ff5a5f;
+--mri:#7b3fe4;--covid:#e2364b;--rat:#d17a12;--pv:#e0a400;--dyn:#1e6bf0}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Schibsted Grotesk",Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
 a{color:inherit}
-.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 img{max-width:100%;height:auto;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -31,212 +30,242 @@ img{max-width:100%;height:auto;display:block}
 <body>
 
 <style>
-.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;padding-bottom:8px}
-.top h1{font-size:clamp(36px,5vw,52px);font-weight:800}
-.top p{margin:10px 0 0;max-width:62ch;color:var(--mute)}
+.hero{background:radial-gradient(circle at 1px 1px,#dcdaf0 1px,transparent 1.4px) 0 0/22px 22px,linear-gradient(180deg,#fbfaff,#fff 70%)}
+.top{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+.top h1 span{display:block;font:600 clamp(17px,2vw,20px)/1.4 Inter,sans-serif;letter-spacing:0;color:var(--mute);margin-top:12px;max-width:44ch}
 .links{display:flex;flex-wrap:wrap;gap:10px}
-.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600}
-.links a:hover,.links a:focus-visible{border-color:var(--ink);outline:none}
-.net{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
-.fig{position:relative;height:440px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.fig text{font:500 14px Inter,system-ui,sans-serif;fill:var(--ink)}
-.fig .hd{font-weight:700;fill:var(--mute);font-size:13px}
-.fig .pl{font:700 15px "Schibsted Grotesk",Inter,sans-serif;fill:#fff}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);font-weight:600;text-decoration:none;background:#fff}
+.links a.cv{background:var(--ink);color:#fff}
+.links a:hover,.links a:focus-visible{outline:3px solid color-mix(in srgb,var(--sig) 40%,transparent);outline-offset:2px}
+.layers{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:34px;font:600 14px Inter,sans-serif;color:var(--mute)}
+.layers span:nth-child(2){text-align:center}.layers span:nth-child(3){text-align:right}
+.fig{position:relative;height:560px;margin-top:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:500 14px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.fig .ct{font-weight:600;stroke:none}
+.fig .pt{font:700 15px Sora,Inter,sans-serif}
 .fig g[data-k]{cursor:pointer}
-.fig path{fill:none;transition:opacity .2s,stroke-width .2s}
-.info{min-height:52px;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;color:var(--mute)}
-.info b{color:var(--ink);font-weight:600}
-.info a{font-weight:600}
+.fig g[data-k]:focus{outline:none}
+.fig g[data-k]:focus-visible circle,.fig g[data-k]:focus-visible rect{stroke:var(--ink);stroke-width:2}
+.syn{fill:none;stroke-linecap:round;transition:opacity .25s}
+.flow{fill:none;stroke-linecap:round;stroke-dasharray:3 14;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-34}}
+.pulse{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.18);opacity:.35}}
+.info{min-height:56px;margin-top:14px;padding:12px 16px;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;color:var(--mute)}
+.info b{color:var(--ink)}
+.info a{font-weight:600;color:var(--ink)}
+@media(max-width:760px){.layers span:first-child{display:none}.layers{grid-template-columns:1fr 1fr}.layers span:nth-child(2){text-align:left}}
 </style>
-<header class="band"><div class="wrap">
+<header class="band hero" id="map"><div class="wrap">
   <div class="top">
-    <div>
-      <h1>Nneoma Uche</h1>
-      <p>Data science and neuroscience projects from my M1 in Planetary Health (AIRE, Université Paris Cité). Five projects, 23 concepts: pick a project or a concept on the map to trace the links.</p>
-    </div>
-    <nav class="links" aria-label="Profiles">
-      <a href="https://github.com/Nomize">GitHub</a>
+    <h1>Nneoma Uche<span>Psychology graduate and M1 Planetary Health student. I build machine-learning and data projects where minds, health and the planet meet.</span></h1>
+    <nav class="links" aria-label="Links">
+      <a class="cv" href="https://github.com/Nomize">GitHub</a>
       <a href="https://www.linkedin.com/in/nneoma-uche/">LinkedIn</a>
+      <a href="#projects">Projects</a>
     </nav>
   </div>
-  <div class="net">
-    <div class="fig" id="netbox"><svg id="net" role="img" aria-label="Network linking five projects to the concepts they use"></svg></div>
-    <div class="info" id="info"></div>
-  </div>
+  <div class="layers" aria-hidden="true"><span>Tools · input layer</span><span>Concepts · hidden layer</span><span>Projects · output layer</span></div>
+  <div class="fig" id="netbox"><svg id="net" role="img" aria-label="Neural-network style map linking tools to concepts to projects"></svg></div>
+  <div class="info" id="info" aria-live="polite"></div>
 </div></header>
 
 <style>
-.proj{border-top:1px solid var(--line)}
+.proj{background:color-mix(in srgb,var(--c) 5%,#fff);border-top:1px solid color-mix(in srgb,var(--c) 18%,#fff)}
+.proj:nth-of-type(even){background:#fff}
 .proj .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px)}
+.num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;font:800 18px Sora,sans-serif;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 18%,transparent)}
+.tag{display:block;font-weight:600;font-size:14px;color:color-mix(in srgb,var(--c) 75%,#000);margin-top:16px}
 .proj h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin-top:6px}
-.tag{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--c)}
-.tag::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
 .q{font-size:17px;margin:14px 0 0}
 .proj ul{padding-left:20px;margin:14px 0 0}
 .proj li{margin:6px 0}
+.proj li::marker{color:var(--c)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.chips button{font:500 14px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;min-height:36px;padding:0 12px;cursor:pointer}
-.chips button:hover,.chips button:focus-visible{border-color:var(--c);outline:none}
+.chips button{font:500 14px Inter,sans-serif;color:var(--ink);background:#fff;border:1.5px solid color-mix(in srgb,var(--c) 35%,#fff);border-radius:999px;min-height:36px;padding:0 12px;cursor:pointer}
+.chips button:hover,.chips button:focus-visible{border-color:var(--c);outline:none;background:color-mix(in srgb,var(--c) 10%,#fff)}
 .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.go a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--c);color:var(--bg);text-decoration:none;font-weight:600}
-.go a+a{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px;margin-bottom:20px}
-.nums div{border-top:3px solid var(--c);padding-top:8px}
-.nums b{display:block;font:800 clamp(26px,3vw,34px)/1.1 "Schibsted Grotesk",sans-serif;white-space:nowrap}
+.go a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--c);color:#fff;text-decoration:none;font-weight:600}
+.go a+a{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-bottom:16px}
+.nums div{background:#fff;border-radius:14px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--c) 20%,#fff)}
+.nums b{display:block;font:800 clamp(24px,2.8vw,32px)/1.1 Sora,sans-serif;color:color-mix(in srgb,var(--c) 85%,#000);white-space:nowrap}
 .nums span{font-size:14px;color:var(--mute)}
-.panel{background:var(--panel);border-radius:12px;padding:18px}
+.panel{background:#fff;border-radius:16px;padding:18px;border:1px solid color-mix(in srgb,var(--c) 20%,#fff)}
 .panel h3{font-size:18px;margin-bottom:12px}
-.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
-.pics figure{margin:0;background:#fff;border-radius:10px;padding:8px;border:1px solid var(--line)}
-.pics figcaption{font-size:13px;color:#4a4e59;margin-top:6px}
-.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
-.row i{display:block;height:14px;border-radius:7px;background:color-mix(in srgb,var(--c) 22%,transparent);position:relative}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.pics figure{margin:0;background:#fff;border-radius:12px;padding:8px;border:1px solid var(--line)}
+.pics figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.2em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.row i{display:block;height:14px;border-radius:7px;background:color-mix(in srgb,var(--c) 15%,#fff);position:relative}
 .row i em{position:absolute;inset:0 auto 0 0;border-radius:7px;background:var(--c)}
-.row i u{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--c);border:2px solid var(--panel)}
+.row i u{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 1px var(--c)}
 .row s{text-decoration:none;text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.scale{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:10px;font-size:13px;color:var(--mute)}
+.scale{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.2em;gap:10px;font-size:13px;color:var(--mute)}
 .scale span:nth-child(2){display:flex;justify-content:space-between}
 .note{font-size:13px;color:var(--mute);margin:10px 0 0}
-@media(max-width:760px){.proj .wrap{grid-template-columns:minmax(0,1fr)}.row,.scale{grid-template-columns:minmax(0,9em) minmax(0,1fr) 4em}}
+.sir label{font-weight:600;font-size:14px;display:flex;justify-content:space-between;gap:10px}
+.sir input{width:100%;accent-color:var(--dyn);height:44px}
+.sir .out{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
+#sirfig{position:relative;height:170px;margin-top:8px}
+#sirfig svg{position:absolute;inset:0;width:100%;height:100%}
+#sirfig text{font:13px Inter,sans-serif;fill:var(--mute)}
+@media(max-width:760px){.proj .wrap{grid-template-columns:minmax(0,1fr)}.row,.scale{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 5em}}
 @media(max-width:460px){.pics{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main id="projects"></main>
 
 <style>
-.sir{display:grid;gap:12px}
-.sir label{font-weight:600;font-size:14px;display:flex;justify-content:space-between;gap:10px}
-.sir input{width:100%;accent-color:var(--dyn);height:44px}
-.sir .out{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
-.sir .out b{font-variant-numeric:tabular-nums}
-#sirfig{position:relative;height:180px}
-#sirfig svg{position:absolute;inset:0;width:100%;height:100%}
-#sirfig text{font:13px Inter,sans-serif;fill:var(--mute)}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer{background:var(--ink);color:#e9e8f5}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer h2{font-size:clamp(24px,3vw,32px)}
+footer p{margin:6px 0 0;color:#c9c7e0}
+footer a{color:#fff;font-weight:600}
 </style>
-<footer class="band"><div class="wrap">Nneoma Uche · Paris · Notebooks and reports are on GitHub. The MRI project was a pair project with Shah.</div></footer>
+<footer class="band"><div class="wrap">
+  <div><h2>Let's build something useful.</h2><p>M1 Planetary Health (AIRE), Université Paris Cité · looking for a data science / ML internship in Paris from March 2027.</p></div>
+  <div class="links"><a href="https://github.com/Nomize" style="background:transparent;color:#fff;border-color:#fff">GitHub</a><a href="https://www.linkedin.com/in/nneoma-uche/" style="background:#fff;color:var(--ink);border-color:#fff">LinkedIn</a></div>
+</div></footer>
 
 <script>
 {
 const P=[
- {id:'mri',name:'Brain MRI',title:'Brain tumour classification from MRI',repo:'brain-tumor-mri-classification',
-  tag:'Deep learning · pair project with Shah · Dec 2026',
+ {id:'mri',name:'Brain MRI',title:'Brain tumour classification from MRI',repo:'brain-tumor-mri-classification',tag:'Deep learning · pair project with Shah · Dec 2026',
   q:'Can a CNN tell glioma, meningioma, pituitary tumour and healthy scans apart, and can its score be trusted?',
-  did:['Trained a PyTorch CNN on 7,200 MRI slices with data augmentation, then ran two controlled experiments.','Read the 72 test errors: most are glioma–meningioma mix-ups or ring-shaped and faint gliomas called "no tumour".','Audited leakage with MD5 hashes and image similarity: 32% of test images had a near-twin in training.'],
-  nums:[['91%','test accuracy'],['32%','test images with a near-twin'],['≈89%','honest accuracy on new images']],
-  chart:'mri',pics:[['confusion_matrix','Where the model is wrong'],['leakage_near_duplicates','Test images and their training twins']]},
- {id:'covid',name:'COVID-19',title:'COVID-19 in six countries, 2021',repo:'covid19-six-countries-2021',
-  tag:'Public-health data · Nov 2026',
+  did:['Trained a PyTorch CNN on 7,200 MRI slices with data augmentation, then ran two controlled experiments.','Read all 72 test errors: mostly glioma–meningioma mix-ups, and faint or ring-shaped gliomas called "no tumour".','Audited leakage with MD5 hashes and image similarity: 32% of test images had a near-twin in training.'],
+  nums:[['91%','test accuracy'],['32%','test images with a near-twin'],['≈89%','honest accuracy, new images']],
+  tools:['Python','PyTorch','scikit-learn','pandas','Matplotlib'],
+  pics:[['confusion_matrix','Where the model is wrong'],['leakage_near_duplicates','Test images and their training twins']]},
+ {id:'covid',name:'COVID-19',title:'COVID-19 in six countries, 2021',repo:'covid19-six-countries-2021',tag:'Public-health data · Nov 2026',
   q:'How did reported cases, deaths and vaccination differ across Brazil, France, Germany, India, Italy and the UK?',
   did:['Filtered Our World in Data to 2,190 country-days and audited missing values, zeros and duplicates.','Built 7-day averages per million and a country summary, each step checked by assert statements.','Compared June vaccination with July–September deaths without claiming causation.'],
   nums:[['≈9×','gap in 2021 death rates'],['2,026','deaths per million, Brazil'],['233','deaths per million, India']],
-  chart:'covid',pics:[['figure3_vaccination_vs_deaths','June vaccination vs Q3 reported deaths'],['figure1_trends','Cases per million, 7-day average']]},
- {id:'rat',name:'Rat tracking',title:'Where did the rat go?',repo:'rat-behaviour-tracking',
-  tag:'Behavioural neuroscience · 2026',
+  tools:['Python','pandas','NumPy','Matplotlib'],
+  pics:[['figure3_vaccination_vs_deaths','June vaccination vs Q3 reported deaths'],['figure1_trends','Cases per million, 7-day average']]},
+ {id:'rat',name:'Rat tracking',title:'Where did the rat go?',repo:'rat-behaviour-tracking',tag:'Behavioural neuroscience · 2026',
   q:'What does a rat do in 12 minutes in an open field, and can a simple tracker match DeepLabCut?',
   did:['Rebuilt the path from 36,001 DeepLabCut frames at 50 fps and measured distance and speed.','Smoothed speed over 1-second windows to separate moving from resting.','Wrote my own tracker with thresholding and background subtraction: median error under 5 cm.'],
   nums:[['39.1 m','walked in 12 minutes'],['14.0 cm/s','mean speed when moving'],['<5 cm','own tracker vs DeepLabCut']],
-  chart:'rat',pics:[['trajectory','The path through the arena'],['occupancy_heatmap','Where the rat spent its time']]},
- {id:'pv',name:'Solar PV',title:'Solar PV and cooling demand, Nigeria',repo:'solar-pv-cooling-nigeria',
-  tag:'Energy transition · Nov 2026',
+  tools:['Python','NumPy','SciPy','DeepLabCut','Matplotlib'],
+  pics:[['trajectory','The path through the arena'],['occupancy_heatmap','Where the rat spent its time']]},
+ {id:'pv',name:'Solar PV',title:'Solar PV and cooling demand, Nigeria',repo:'solar-pv-cooling-nigeria',tag:'Energy transition · Nov 2026',
   q:'How much of a building’s cooling demand can 1 kWp of solar meet, and what helps more: hardware or behaviour?',
-  did:['Simulated hourly PV output and cooling demand for 2025 in central Nigeria with Renewables.ninja.','Compared fixed panels, single-axis tracking and tilt against PV share and effective use.','Tested the comfort threshold: 20 °C versus 22 °C.'],
+  did:['Simulated hourly PV output and cooling demand for 2025 in central Nigeria with Renewables.ninja.','Compared fixed panels, single-axis tracking, tilt and array size using PV share and effective use.','Tested the comfort threshold: 20 °C versus 22 °C.'],
   nums:[['1,484','kWh per kWp in 2025'],['31.9%','of demand met by PV'],['−68%','demand at 22 °C']],
-  chart:'pv',pics:[['daily_profile','PV peaks at noon, demand near 17:00'],['monthly_totals','Monthly PV and demand']]},
- {id:'dyn',name:'Dynamics',title:'Dynamical systems and stability',repo:'dynamical-systems-stability',
-  tag:'Complex systems · 2026',
+  tools:['Renewables.ninja'],
+  pics:[['daily_profile','PV peaks at noon, demand near 17:00'],['monthly_totals','Monthly PV and demand']]},
+ {id:'dyn',name:'Dynamics',title:'Dynamical systems and stability',repo:'dynamical-systems-stability',tag:'Complex systems · 2026',
   q:'Can eigenvalues predict whether a population, an ecosystem or an epidemic returns to balance?',
   did:['Linked signed interaction graphs to ODEs, Jacobians and eigenmodes.','Classified equilibria of harvesting, competition and Lotka–Volterra models, and tested where linearisation fails.','Compared ODEs with Gillespie stochastic simulations of predator–prey and SIRD models.'],
-  nums:[['±1.22i','Lotka–Volterra: a centre'],['75%','herd immunity when R₀ = 4'],['λ = γ(R−1)','the SIR threshold']],
-  chart:'dyn',pics:[['lotka_volterra','Predator–prey phase plane'],['sird_replicates','Stochastic SIRD replicates']]}
+  nums:[['±1.22i','Lotka–Volterra: a centre'],['75%','herd immunity when R₀ = 4'],['S* = 1/3','SIR threshold']],
+  tools:['Python','NumPy','SciPy','Matplotlib'],
+  pics:[['lotka_volterra','Predator–prey phase plane'],['sird_replicates','Stochastic SIRD replicates']]}
 ];
-const G=[
- ['ml','Machine learning','L',[['Convolutional networks',['mri']],['Data augmentation',['mri']],['Overfitting',['mri']],['Error analysis',['mri']],['Data leakage',['mri']]]],
- ['vis','Vision and behaviour','L',[['Pose estimation',['rat']],['Image processing',['rat','mri']],['Occupancy maps',['rat']],['Behavioural states',['rat']]]],
- ['en','Energy and climate','L',[['Solar PV yield',['pv']],['Supply–demand timing',['pv']],['Hardware vs behaviour',['pv']]]],
- ['da','Data and statistics','R',[['Data-quality audits',['covid','mri']],['Normalised rates',['covid','pv']],['Time series',['covid','rat','pv']],['Reproducible pipelines',['covid','mri']],['Correlation vs causation',['covid']]]],
- ['mo','Modelling and dynamics','R',[['Eigenvalues and stability',['dyn']],['Jacobian linearisation',['dyn']],['Epidemic threshold',['dyn','covid']],['Gillespie simulation',['dyn']],['Numerical integration',['dyn']],['Scenario simulation',['pv','dyn']]]]
-];
-const C=[];G.forEach(g=>g[3].forEach(c=>C.push({id:'c'+C.length,label:c[0],ps:c[1],g:g[0],side:g[2]})));
+const T=['Python','PyTorch','scikit-learn','pandas','NumPy','SciPy','Matplotlib','DeepLabCut','Renewables.ninja'];
+const C=[
+ ['Deep learning (CNNs)',['mri'],['PyTorch']],
+ ['Data augmentation',['mri'],['PyTorch']],
+ ['Error analysis',['mri'],['PyTorch','scikit-learn','Matplotlib']],
+ ['Data leakage',['mri'],['Python','pandas']],
+ ['Data-quality audits',['mri','covid'],['pandas','Python']],
+ ['Computer vision',['mri','rat'],['NumPy','SciPy','PyTorch']],
+ ['Pose and behaviour',['rat'],['DeepLabCut','NumPy']],
+ ['Time series',['covid','rat','pv'],['pandas','NumPy','Matplotlib','Renewables.ninja']],
+ ['Rates and normalisation',['covid','pv'],['pandas','Renewables.ninja']],
+ ['Epidemic thresholds',['covid','dyn'],['Python','NumPy']],
+ ['Eigenvalues and stability',['dyn'],['NumPy','SciPy']],
+ ['Stochastic simulation',['dyn'],['Python','NumPy']],
+ ['Energy simulation',['pv'],['Renewables.ninja']],
+ ['Scenario analysis',['pv','dyn'],['Renewables.ninja','SciPy']]
+].map((c,i)=>({id:'c'+i,label:c[0],ps:c[1],ts:c[2]}));
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
-const css=n=>getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim();
+const col=id=>getComputedStyle(document.documentElement).getPropertyValue('--'+id).trim();
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+/* edges: tool→concept only where some project uses both; concept→project */
+const E1=[],E2=[];
+C.forEach(c=>{c.ts.forEach(t=>{const ps=c.ps.filter(p=>byId[p].tools.includes(t));if(ps.length)E1.push({t,c:c.id,ps})});c.ps.forEach(p=>E2.push({c:c.id,p}))});
+const usedT=T.filter(t=>E1.some(e=>e.t==t));
 
 /* project sections */
 const chart={
  mri:()=>{const lo=85,hi=100,r=[['Baseline CNN',91.0],['Smaller dense layer',88.6],['No augmentation',90.3],['Test images with a twin',96.1],['Genuinely new images',88.6]];
   return `<h3>Accuracy depends on what the test set contains</h3>${r.map(x=>`<div class="row"><span>${x[0]}</span><i><u style="left:${(x[1]-lo)/(hi-lo)*100}%"></u></i><s>${x[1].toFixed(1)}%</s></div>`).join('')}<div class="scale"><span></span><span><span>85%</span><span>100%</span></span><span></span></div>`},
  covid:()=>{const r=[['United Kingdom',2441,'31 Dec'],['France',1120,'26 Dec'],['Italy',1113,'31 Dec'],['Germany',685,'28 Nov'],['Brazil',368,'25 Jun'],['India',275,'9 May']];
-  return `<h3>Peak reported cases per million (7-day average), 2021</h3>${r.map(x=>`<div class="row"><span>${x[0]} <small style="color:var(--mute)">${x[2]}</small></span><i><em style="width:${x[1]/2441*100}%"></em></i><s>${x[1].toLocaleString('en')}</s></div>`).join('')}<p class="note">The UK, France and Italy peaked at the end of December, so their real peaks may fall in 2022.</p>`},
- rat:()=>`<h3>Most of the 12 minutes was spent still</h3><div class="row"><span>Moving (&gt; 5 cm/s)</span><i><em style="width:30%"></em></i><s>30%</s></div><div class="row"><span>Resting</span><i><em style="width:70%;opacity:.45"></em></i><s>70%</s></div><div class="row"><span>Speed when moving</span><i><em style="width:${14/14*100}%"></em></i><s>14.0 cm/s</s></div><div class="row"><span>Speed at rest</span><i><em style="width:${1.7/14*100}%"></em></i><s>1.7 cm/s</s></div>`,
- pv:()=>`<h3>Behaviour moved demand more than hardware moved supply</h3><div class="row"><span>Single-axis tracking</span><i><em style="width:${17/68*100}%"></em></i><s>+17% PV</s></div><div class="row"><span>Cooling threshold 20 → 22 °C</span><i><em style="width:100%"></em></i><s>−68% use</s></div><p class="note">Tracking raised yield but added only a few points of PV share; the higher threshold left most PV output unused without storage. Demand is modelled, not measured.</p>`,
- dyn:()=>`<h3>The SIR threshold as an eigenvalue crossing zero</h3><div class="sir"><label for="sS">Susceptible share at equilibrium, S* <b id="sSv"></b></label><input type="range" id="sS" min="0.05" max="1" step="0.01" value="0.8"><div class="out"><span>R<sub>eff</sub> = <b id="sR"></b></span><span>λ<sub>I</sub> = βS* − γ = <b id="sL"></b></span><span id="sV"></span></div><div id="sirfig"><svg aria-label="Infections over time for the chosen S*"></svg></div><p class="note">β = 0.6 and γ = 0.2, as in the notebook, so the threshold sits at S* = 1/3. The curve shows a small outbreak I(t) = I₀e<sup>λt</sup> near the equilibrium.</p></div>`
+  return `<h3>Peak reported cases per million (7-day average), 2021</h3>${r.map(x=>`<div class="row"><span>${x[0]} <small style="color:var(--mute)">${x[2]}</small></span><i><em style="width:${x[1]/2441*100}%"></em></i><s>${x[1].toLocaleString('en')}</s></div>`).join('')}<p class="note">The UK, France and Italy peaked in the last days of December, so their real peaks may fall in 2022.</p>`},
+ rat:()=>`<h3>Most of the 12 minutes was spent still</h3><div class="row"><span>Moving (&gt; 5 cm/s)</span><i><em style="width:30%"></em></i><s>30%</s></div><div class="row"><span>Resting</span><i><em style="width:70%;opacity:.4"></em></i><s>70%</s></div><div class="row"><span>Speed when moving</span><i><em style="width:100%"></em></i><s>14.0 cm/s</s></div><div class="row"><span>Speed at rest</span><i><em style="width:${1.7/14*100}%"></em></i><s>1.7 cm/s</s></div>`,
+ pv:()=>`<h3>Behaviour moved demand more than hardware moved supply</h3><div class="row"><span>Single-axis tracking</span><i><em style="width:${17/68*100}%"></em></i><s>+17% PV</s></div><div class="row"><span>Threshold 20 → 22 °C</span><i><em style="width:100%"></em></i><s>−68% use</s></div><p class="note">Tracking raised yield but added only a few points of PV share; the higher threshold left most PV output unused without storage. Demand is modelled, not measured.</p>`,
+ dyn:()=>`<h3>The SIR threshold as an eigenvalue crossing zero</h3><div class="sir"><label for="sS">Susceptible share at equilibrium, S* <b id="sSv"></b></label><input type="range" id="sS" min="0.05" max="1" step="0.01" value="0.8"><div class="out"><span>R<sub>eff</sub> = <b id="sR"></b></span><span>λ = βS* − γ = <b id="sL"></b></span><b id="sV"></b></div><div id="sirfig"><svg aria-label="Infections over time for the chosen S*"></svg></div><p class="note">β = 0.6 and γ = 0.2, as in the notebook, so the threshold sits at S* = 1/3. The curve is a small outbreak I(t) = I₀e<sup>λt</sup> near the equilibrium.</p></div>`
 };
-document.getElementById('projects').innerHTML=P.map(p=>`<section class="band proj" id="${p.id}" style="--c:var(--${p.id})"><div class="wrap">
-<div><span class="tag">${esc(p.tag)}</span><h2>${esc(p.title)}</h2><p class="q">${esc(p.q)}</p><ul>${p.did.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>
+document.getElementById('projects').innerHTML=P.map((p,i)=>`<section class="band proj" id="${p.id}" style="--c:var(--${p.id})"><div class="wrap">
+<div><span class="num">${i+1}</span><span class="tag">${esc(p.tag)}</span><h2>${esc(p.title)}</h2><p class="q">${esc(p.q)}</p><ul>${p.did.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>
 <div class="chips">${C.filter(c=>c.ps.includes(p.id)).map(c=>`<button type="button" data-c="${c.id}">${esc(c.label)}</button>`).join('')}</div>
-<div class="go"><a href="https://github.com/Nomize/${p.repo}">View on GitHub</a><a href="#top-map">Back to map</a></div></div>
+<div class="go"><a href="https://github.com/Nomize/${p.repo}">View on GitHub</a><a href="#map">Back to the network</a></div></div>
 <div><div class="nums">${p.nums.map(n=>`<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div>
-<div class="panel">${chart[p.chart]()}</div>
+<div class="panel">${chart[p.id]()}</div>
 <div class="pics">${p.pics.map(f=>`<figure><img src="fig/${f[0]}.png" alt="${esc(f[1])}" loading="lazy"><figcaption>${esc(f[1])}</figcaption></figure>`).join('')}</div></div>
 </div></section>`).join('');
-document.querySelector('.net').id='top-map';
 
 /* network */
 const svg=document.getElementById('net'),box=document.getElementById('netbox'),info=document.getElementById('info');
-let sel=null,hov=null,pos={};
-const RH=27,HH=32;
+let sel=null,hov=null;
 function layout(W){
- const narrow=W<720,cols=narrow?{L:[...G],R:[]}:{L:G.filter(g=>g[2]=='L'),R:G.filter(g=>g[2]=='R')};
- const colH=gs=>gs.reduce((a,g)=>a+HH+g[3].length*RH,0);
- const H=Math.max(colH(cols.L),colH(cols.R))+16;
- const pw=narrow?112:Math.min(170,W*.2),px=narrow?pw/2+2:W/2;
- const lx=narrow?pw+60:W/2-pw/2-70, rx=narrow?lx:W/2+pw/2+70;
- const out={H,narrow,pw,px,heads:[],c:{},p:{}};
- const place=(gs,side)=>{let y=8;gs.forEach(g=>{out.heads.push({t:g[1],y:y+20,x:side=='R'||narrow?(side=='R'?rx-8:lx-8):lx+8,a:side=='R'||narrow?'start':'end'});y+=HH;
-   C.filter(c=>c.g==g[0]).forEach(c=>{out.c[c.id]={x:side=='R'?rx:lx,y:y+RH/2,side:narrow?'R':side};y+=RH})})};
- if(narrow)place(cols.L,'R');else{place(cols.L,'L');place(cols.R,'R')}
- P.forEach((p,i)=>out.p[p.id]={x:px,y:H*(i+.5)/P.length});
- return out}
-function active(){return hov||sel}
-function lit(){const a=active();if(!a)return null;
- if(a.t=='p')return{p:new Set([a.id]),c:new Set(C.filter(c=>c.ps.includes(a.id)).map(c=>c.id))};
- const c=C.find(x=>x.id==a.id);return{p:new Set(c.ps),c:new Set([c.id])}}
+ const narrow=W<760,H=narrow?C.length*44+20:560,L={narrow,W,H,t:{},c:{},p:{}};
+ const pw=narrow?Math.min(190,W*.52):Math.min(210,W*.2),pr=narrow?20:26;
+ const xc=narrow?pw/2+4:W/2, xp=narrow?W-60:W-150, xt=140;
+ L.pw=pw;L.pr=pr;
+ usedT.forEach((t,i)=>L.t[t]={x:xt,y:H*(i+.5)/usedT.length});
+ C.forEach((c,i)=>L.c[c.id]={x:xc,y:H*(i+.5)/C.length});
+ P.forEach((p,i)=>L.p[p.id]={x:xp,y:H*(i+.5)/P.length});
+ return L}
+function lit(){const a=hov||sel;if(!a)return null;const s={t:new Set(),c:new Set(),p:new Set(),e1:new Set(),e2:new Set()};
+ if(a.k=='p'){s.p.add(a.id);C.filter(c=>c.ps.includes(a.id)).forEach(c=>{s.c.add(c.id);s.e2.add(c.id+a.id)});E1.forEach((e,i)=>{if(s.c.has(e.c)&&e.ps.includes(a.id)){s.t.add(e.t);s.e1.add(i)}})}
+ if(a.k=='c'){const c=C.find(x=>x.id==a.id);s.c.add(c.id);c.ps.forEach(p=>{s.p.add(p);s.e2.add(c.id+p)});E1.forEach((e,i)=>{if(e.c==c.id){s.t.add(e.t);s.e1.add(i)}})}
+ if(a.k=='t'){s.t.add(a.id);E1.forEach((e,i)=>{if(e.t==a.id){s.e1.add(i);s.c.add(e.c);e.ps.forEach(p=>{s.p.add(p);s.e2.add(e.c+p)})}})}
+ return s}
+const curve=(x1,y1,x2,y2)=>{const m=(x1+x2)/2;return`M${x1},${y1}C${m},${y1} ${m},${y2} ${x2},${y2}`};
 function draw(){const W=box.clientWidth;if(!W)return;const L=layout(W);
  if(Math.abs(box.offsetHeight-L.H)>1)box.style.height=L.H+'px';
- pos=L;const on=lit();let s='';
- C.forEach(c=>{const q=L.c[c.id];c.ps.forEach(pid=>{const p=L.p[pid],ex=q.side=='R'?p.x+L.pw/2:p.x-L.pw/2,mx=(ex+q.x)/2,
-   hit=!on||(on.c.has(c.id)&&on.p.has(pid));
-   s+=`<path d="M${q.x},${q.y}C${mx},${q.y} ${mx},${p.y} ${ex},${p.y}" stroke="${css(pid)}" stroke-width="${on&&hit?2.4:1.4}" opacity="${on?(hit?.95:.08):.4}"/>`})});
- L.heads.forEach(h=>s+=`<text class="hd" x="${h.x}" y="${h.y}" text-anchor="${h.a}">${esc(h.t)}</text>`);
- C.forEach(c=>{const q=L.c[c.id],R=q.side=='R',dim=on&&!on.c.has(c.id),col=c.ps.length>1?css('ink'):css(c.ps[0]);
-   s+=`<g data-k="c" data-id="${c.id}" opacity="${dim?.3:1}" tabindex="0" role="button" aria-label="${esc(c.label)}"><rect x="${R?q.x-6:q.x-210}" y="${q.y-RH/2}" width="216" height="${RH}" fill="transparent"/><circle cx="${q.x}" cy="${q.y}" r="${c.ps.length>1?5.5:4.5}" fill="${col}"/><text x="${R?q.x+12:q.x-12}" y="${q.y+5}" text-anchor="${R?'start':'end'}" font-size="${L.narrow?13:14}" font-weight="${on&&on.c.has(c.id)?600:500}">${esc(c.label)}</text></g>`});
- P.forEach(p=>{const q=L.p[p.id],dim=on&&!on.p.has(p.id);
-   s+=`<g data-k="p" data-id="${p.id}" opacity="${dim?.3:1}" tabindex="0" role="button" aria-label="${esc(p.title)}"><rect x="${q.x-L.pw/2}" y="${q.y-21}" width="${L.pw}" height="42" rx="21" fill="${css(p.id)}"/><text class="pl" x="${q.x}" y="${q.y+5}" text-anchor="middle" style="fill:var(--bg)">${esc(p.name)}</text></g>`});
- svg.setAttribute('viewBox',`0 0 ${W} ${L.H}`);svg.innerHTML=s;showInfo()}
-function showInfo(){const a=active();
- if(!a){info.innerHTML=`<span>${P.length} projects and ${C.length} concepts. Concepts in black dots are shared by two or more projects.</span>`;return}
- if(a.t=='p'){const p=byId[a.id],n=C.filter(c=>c.ps.includes(p.id));info.innerHTML=`<b>${esc(p.title)}</b><span>${n.length} concepts, ${n.filter(c=>c.ps.length>1).length} shared with other projects</span><a href="#${p.id}">Read the project</a>`;return}
- const c=C.find(x=>x.id==a.id);info.innerHTML=`<b>${esc(c.label)}</b><span>used in ${c.ps.map(id=>esc(byId[id].title)).join(' and ')}</span>`}
-const pick=e=>{const g=e.target.closest('g[data-k]');return g?{t:g.dataset.k=='p'?'p':'c',id:g.dataset.id}:null};
-svg.addEventListener('pointerover',e=>{const k=pick(e);if(k&&e.pointerType=='mouse'){hov=k;draw()}});
+ const on=lit();let s='',f='';
+ if(!L.narrow)E1.forEach((e,i)=>{const a=L.t[e.t],b=L.c[e.c],h=on&&on.e1.has(i),d=curve(a.x+8,a.y,b.x-L.pw/2,b.y),cc=col(e.ps[0]);
+   s+=`<path class="syn" d="${d}" stroke="${h?cc:'#c9c6e4'}" stroke-width="${h?2.6:1.2}" opacity="${on?(h?1:.25):.9}"/>`;
+   if(!on||h)f+=`<path class="flow" d="${d}" stroke="${h?col('sig'):cc}" stroke-width="${h?3.4:2.2}" opacity="${h?1:.55}" style="animation-delay:${-(i*.37)%1.6}s"/>`});
+ E2.forEach((e,i)=>{const a=L.c[e.c],b=L.p[e.p],h=on&&on.e2.has(e.c+e.p),d=curve(a.x+L.pw/2,a.y,b.x-L.pr,b.y),cc=col(e.p);
+   s+=`<path class="syn" d="${d}" stroke="${cc}" stroke-width="${h?3:1.4}" opacity="${on?(h?1:.12):.45}"/>`;
+   if(!on||h)f+=`<path class="flow" d="${d}" stroke="${h?col('sig'):cc}" stroke-width="${h?3.6:2.4}" opacity="${h?1:.7}" style="animation-delay:${-(i*.53)%1.6}s"/>`});
+ let n='';
+ if(!L.narrow)usedT.forEach(t=>{const q=L.t[t],h=on&&on.t.has(t),dim=on&&!h;
+   n+=`<g data-k="t" data-id="${esc(t)}" tabindex="0" role="button" aria-label="${esc(t)}" opacity="${dim?.35:1}"><rect x="${q.x-140}" y="${q.y-16}" width="156" height="32" fill="transparent"/><circle cx="${q.x}" cy="${q.y}" r="${h?9:7}" fill="${h?col('sig'):'#fff'}" stroke="${col('ink')}" stroke-width="2"/><text x="${q.x-16}" y="${q.y+5}" text-anchor="end" font-weight="${h?600:500}">${esc(t)}</text></g>`});
+ C.forEach(c=>{const q=L.c[c.id],h=on&&on.c.has(c.id),dim=on&&!h,cc=c.ps.length>1?col('ink'):col(c.ps[0]);
+   n+=`<g data-k="c" data-id="${c.id}" tabindex="0" role="button" aria-label="${esc(c.label)}" opacity="${dim?.35:1}"><rect x="${q.x-L.pw/2}" y="${q.y-14}" width="${L.pw}" height="28" rx="14" fill="${h?cc:'#fff'}" stroke="${cc}" stroke-width="1.6"/><text class="ct" x="${q.x}" y="${q.y+5}" text-anchor="middle" font-size="${L.narrow?13:14}" fill="${h?'#fff':col('ink')}" style="fill:${h?'#fff':col('ink')}">${esc(c.label)}</text></g>`});
+ P.forEach(p=>{const q=L.p[p.id],h=on&&on.p.has(p.id),dim=on&&!h,cc=col(p.id);
+   n+=`<g data-k="p" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(p.title)}" opacity="${dim?.35:1}"><circle class="pulse" cx="${q.x}" cy="${q.y}" r="${L.pr+10}" fill="${cc}" opacity=".18"/><circle cx="${q.x}" cy="${q.y}" r="${L.pr}" fill="${cc}"/><circle cx="${q.x-L.pr*.3}" cy="${q.y-L.pr*.3}" r="${L.pr*.28}" fill="#fff" opacity=".35"/>${L.narrow?`<text class="pt" x="${q.x}" y="${q.y+L.pr+22}" text-anchor="middle" font-size="13">${esc(p.name)}</text>`:`<text class="pt" x="${q.x+L.pr+12}" y="${q.y+5}">${esc(p.name)}</text>`}</g>`});
+ svg.setAttribute('viewBox',`0 0 ${W} ${L.H}`);svg.innerHTML=`<g>${s}</g><g>${f}</g><g>${n}</g>`;showInfo()}
+function showInfo(){const a=hov||sel;
+ if(!a){info.innerHTML=`<span><b>Hover or tap any neuron</b> to light up its path: ${usedT.length} tools feed ${C.length} concepts, which power ${P.length} projects.</span>`;return}
+ if(a.k=='p'){const p=byId[a.id];info.innerHTML=`<b>${esc(p.title)}</b><span>${C.filter(c=>c.ps.includes(p.id)).length} concepts · ${p.tools.join(', ')}</span><a href="#${p.id}">Read the project ↓</a>`;return}
+ if(a.k=='c'){const c=C.find(x=>x.id==a.id);info.innerHTML=`<b>${esc(c.label)}</b><span>used in ${c.ps.map(id=>esc(byId[id].title)).join(' and ')}</span>`;return}
+ info.innerHTML=`<b>${esc(a.id)}</b><span>feeds ${E1.filter(e=>e.t==a.id).map(e=>esc(C.find(c=>c.id==e.c).label)).join(', ')}</span>`}
+const pick=e=>{const g=e.target.closest('g[data-k]');return g?{k:g.dataset.k,id:g.dataset.id}:null};
+svg.addEventListener('pointerover',e=>{if(e.pointerType!='mouse')return;const k=pick(e);if(k&&(!hov||hov.id!=k.id)){hov=k;draw()}});
 svg.addEventListener('pointerleave',()=>{if(hov){hov=null;draw()}});
 svg.addEventListener('click',e=>{const k=pick(e);hov=null;sel=k&&sel&&sel.id==k.id?null:k;draw()});
 svg.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){const k=pick(e);if(k){e.preventDefault();sel=sel&&sel.id==k.id?null:k;draw()}}});
-document.getElementById('projects').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;sel={t:'c',id:b.dataset.c};hov=null;draw();document.getElementById('top-map').scrollIntoView({behavior:'smooth'})});
+document.getElementById('projects').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;sel={k:'c',id:b.dataset.c};hov=null;draw();document.getElementById('map').scrollIntoView({behavior:'smooth'})});
 const roNet=new ResizeObserver(draw);roNet.observe(box);
-new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
 /* SIR explorer */
 const sS=document.getElementById('sS'),sf=document.querySelector('#sirfig svg'),sb=document.getElementById('sirfig');
-function sir(){const S=+sS.value,b=.6,g=.2,lam=b*S-g,R=b*S/g;
+function sir(){const S=+sS.value,lam=.6*S-.2,R=3*S;
  document.getElementById('sSv').textContent=S.toFixed(2);document.getElementById('sR').textContent=R.toFixed(2);
  document.getElementById('sL').textContent=(lam>=0?'+':'−')+Math.abs(lam).toFixed(2);
- const v=document.getElementById('sV');v.textContent=Math.abs(lam)<.005?'At the threshold: neither grows nor decays':lam>0?'A small outbreak grows':'A small outbreak dies out';v.style.color=lam>0?css('covid'):css('dyn');
- const W=sb.clientWidth,H=sb.clientHeight,m={l:34,r:10,t:10,b:24},T=15,top=4;
- const X=t=>m.l+t/T*(W-m.l-m.r),Y=y=>m.t+(1-Math.min(y,top)/top)*(H-m.t-m.b);let d='';
- for(let i=0;i<=60;i++){const t=i/60*T;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(Math.exp(lam*t)).toFixed(1)}
- sf.innerHTML=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(1)}" y2="${Y(1)}" stroke="${css('line')}" stroke-dasharray="4 4"/><line x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${H-m.b}" stroke="${css('line')}"/><line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="${css('line')}"/><path d="${d}" stroke="${lam>0?css('covid'):css('dyn')}" stroke-width="3" fill="none"/><text x="${m.l-6}" y="${Y(1)+4}" text-anchor="end">I₀</text><text x="${W-m.r}" y="${H-6}" text-anchor="end">time</text>`}
+ const v=document.getElementById('sV');v.textContent=Math.abs(lam)<.005?'At the threshold':lam>0?'Outbreak grows':'Outbreak dies out';v.style.color=lam>0?col('covid'):col('dyn');
+ const W=sb.clientWidth,H=sb.clientHeight,m={l:34,r:10,t:10,b:24},Tm=15,top=4;
+ const X=t=>m.l+t/Tm*(W-m.l-m.r),Y=y=>m.t+(1-Math.min(y,top)/top)*(H-m.t-m.b);let d='';
+ for(let i=0;i<=60;i++){const t=i/60*Tm;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(Math.exp(lam*t)).toFixed(1)}
+ sf.innerHTML=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(1)}" y2="${Y(1)}" stroke="#d9d7ea" stroke-dasharray="4 4"/><line x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${H-m.b}" stroke="#d9d7ea"/><line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="#d9d7ea"/><path d="${d}" stroke="${lam>0?col('covid'):col('dyn')}" stroke-width="3" fill="none"/><text x="${m.l-6}" y="${Y(1)+4}" text-anchor="end">I₀</text><text x="${W-m.r}" y="${H-6}" text-anchor="end">time</text>`}
 sS.addEventListener('input',sir);const roSir=new ResizeObserver(sir);roSir.observe(sb);
 }
 </script>
